@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>英単語 3択クイズ</title>
+<style>
+body {
+  font-family: system-ui, sans-serif;
+  background: #f7f7fb;
+  padding: 40px;
+}
+#quiz {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 520px;
+  margin: auto;
+}
+button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+}
+#result {
+  text-align: center;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div id="quiz">
+  <h1>英単語 3択クイズ</h1>
+  <p id="question"></p>
+  <div id="choices"></div>
+  <p id="result"></p>
+</div>
+
+<script>
+const words = [
+["painful","苦しい"],["endure","耐える"],["applicant","応募者"],
+["candidate","候補者"],["take place","起こる"],["secretary","秘書"],
+["eager","熱望して"],["admit","認める"],["disastrous","ひどい"],
+["impression","印象"],["appearance","外見"],["properly","適切に"],
+["alert","油断のない"],["sincerity","誠実さ"],["awkward","付き合いにくい"],
+["astonished","非常に驚いて"],["be proud of","〜を誇りに思う"],
+["appreciate","〜を評価する"],["in spite of","〜にもかかわらず"],
+["rejection","拒絶"],["convinced","確信している"],["propose","〜を提案する"],
+["autobiography","自伝"],["nature","特質"],["duty","仕事"],["senior","先輩"],
+["be fed up with","〜にうんざりしている"],["long time no see","久しぶりだね"],
+["account","口座"],["teller","（銀行の）出納係"],["apologize","謝罪する"],
+["policy","方針"],["give a ride","〜を車に乗せる"],
+["available","利用可能な・都合がつく"],["due to","〜のために"],
+["lack of","〜の不足"],["get a good buy","よい買い物をする"],
+["inspection","点検"],["previous","前の"],["urgent","緊急の"],
+["those who","〜する人たち"],["take refuge","避難する"]
+];
+
+let current;
+function shuffle(a){return a.sort(()=>Math.random()-0.5);}
+function nextQuiz(){
+document.getElementById("result").textContent="";
+current = words[Math.floor(Math.random()*words.length)];
+const isJE = Math.random()<0.5;
+const q = isJE?current[1]:current[0];
+const a = isJE?current[0]:current[1];
+document.getElementById("question").textContent =
+(isJE?"日本語→英語":"英語→日本語")+"： "+q;
+let choices=[a];
+while(choices.length<3){
+const w=words[Math.floor(Math.random()*words.length)];
+const c=isJE?w[0]:w[1];
+if(!choices.includes(c)) choices.push(c);
+}
+shuffle(choices);
+const div=document.getElementById("choices");
+div.innerHTML="";
+choices.forEach(c=>{
+const b=document.createElement("button");
+b.textContent=c;
+b.onclick=()=>{
+document.getElementById("result").textContent =
+c===a?"⭕ 正解！":"❌ 不正解（正解："+a+"）";
+setTimeout(nextQuiz,1000);
+};
+div.appendChild(b);
+});
+}
+nextQuiz();
+</script>
+</body>
+</html>
